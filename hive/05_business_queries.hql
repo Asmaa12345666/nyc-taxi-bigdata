@@ -1,6 +1,8 @@
 -- 05_business_queries.hql
--- كل سؤال business = VIEW + SELECT يعرض النتيجة (للسكرين شوت).
--- 07_export_results.hql بيصدّر نفس الـ views دي CSV لأمنية عشان الرسومات.
+-- كل سؤال business = VIEW. الملف ده سريع لأنه بيعرّف الأسئلة بس من غير ما يشغّلها.
+-- 07_export_results.hql بيشغّل كل سؤال مرة واحدة ويصدّره CSV، وبعدين:
+--   cat hive/results/q1_top_pickup_zones.csv   (للسكرين شوت)
+-- ولو عايزة تشوفي سؤال واحد جوه hive:  SELECT * FROM q1_top_pickup_zones;
 USE taxi;
 
 -- Q1: أكتر 10 مناطق ركوب (peak demand zones)
@@ -12,7 +14,6 @@ JOIN zones z ON t.pu_location_id = z.location_id
 GROUP BY z.zone, z.borough
 ORDER BY trips DESC
 LIMIT 10;
-SELECT * FROM q1_top_pickup_zones;
 
 -- Q2: أكتر 10 مناطق نزول
 DROP VIEW IF EXISTS q2_top_dropoff_zones;
@@ -23,7 +24,6 @@ JOIN zones z ON t.do_location_id = z.location_id
 GROUP BY z.zone, z.borough
 ORDER BY trips DESC
 LIMIT 10;
-SELECT * FROM q2_top_dropoff_zones;
 
 -- Q3: عدد الرحلات ومتوسط الأجرة حسب الساعة (إمتى الذروة)
 DROP VIEW IF EXISTS q3_trips_by_hour;
@@ -32,7 +32,6 @@ SELECT pickup_hour, COUNT(*) AS trips, ROUND(AVG(fare_amount), 2) AS avg_fare
 FROM trips_part
 GROUP BY pickup_hour
 ORDER BY pickup_hour;
-SELECT * FROM q3_trips_by_hour;
 
 -- Q4: عدد الرحلات ومتوسط الأجرة حسب يوم الأسبوع (1 = الاتنين ... 7 = الحد)
 DROP VIEW IF EXISTS q4_trips_by_day;
@@ -46,7 +45,6 @@ SELECT day_of_week,
 FROM trips_part
 GROUP BY day_of_week
 ORDER BY day_of_week;
-SELECT * FROM q4_trips_by_day;
 
 -- Q5: متوسط الأجرة حسب وقت اليوم
 --   Night 0–5، Morning 6–11، Afternoon 12–16، Evening 17–23
@@ -67,7 +65,6 @@ FROM (
 ) t
 GROUP BY time_of_day
 ORDER BY time_of_day;
-SELECT * FROM q5_fare_by_time_of_day;
 
 -- Q6: rush hour ولا لأ: الأجرة والمدة والسرعة
 DROP VIEW IF EXISTS q6_rush_hour;
@@ -79,7 +76,6 @@ SELECT CASE WHEN is_rush_hour = 1 THEN 'Rush hour' ELSE 'Normal' END AS period,
        ROUND(SUM(trip_distance) / (SUM(trip_duration_min) / 60.0), 1) AS avg_speed_mph
 FROM trips_part
 GROUP BY CASE WHEN is_rush_hour = 1 THEN 'Rush hour' ELSE 'Normal' END;
-SELECT * FROM q6_rush_hour;
 
 -- Q7: رحلات المطارات (Newark = 1، JFK = 132، LaGuardia = 138)
 DROP VIEW IF EXISTS q7_airports;
@@ -100,7 +96,6 @@ FROM (
 ) t
 GROUP BY airport, direction
 ORDER BY airport, direction;
-SELECT * FROM q7_airports;
 
 -- Q8: مقارنة الشهور: عدد الرحلات والإيراد ومتوسط الأجرة
 DROP VIEW IF EXISTS q8_monthly;
@@ -112,7 +107,6 @@ SELECT year, month,
 FROM trips_part
 GROUP BY year, month
 ORDER BY year, month;
-SELECT * FROM q8_monthly;
 
 -- Q9: أكتر 10 أزواج (منطقة ركوب -> منطقة نزول)
 DROP VIEW IF EXISTS q9_top_routes;
@@ -126,7 +120,6 @@ JOIN zones dz ON t.do_location_id = dz.location_id
 GROUP BY pz.zone, dz.zone
 ORDER BY trips DESC
 LIMIT 10;
-SELECT * FROM q9_top_routes;
 
 -- Q10: الطلب حسب الحي (Borough) في أيام الأسبوع مقابل الويك إند
 DROP VIEW IF EXISTS q10_borough_weekend;
@@ -139,4 +132,3 @@ FROM trips_part t
 JOIN zones z ON t.pu_location_id = z.location_id
 GROUP BY z.borough
 ORDER BY weekday_trips DESC;
-SELECT * FROM q10_borough_weekend;

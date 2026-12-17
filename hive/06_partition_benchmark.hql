@@ -1,6 +1,8 @@
 -- 06_partition_benchmark.hql
 -- تجربة فايدة الـ partitioning: نفس الـ query على شهر واحد، مرة على الجدول العادي
 -- (trips_clean، بيقرا كل الملفات) ومرة على الجدول المقسم (trips_part، بيقرا فولدر مارس بس).
+-- ملحوظة للتقرير: trips_part كمان متخزن ORC، فالفرق في الوقت جاي من الاتنين (partitioning + ORC).
+-- الدليل على الـ partitioning لوحده هو EXPLAIN DEPENDENCY تحت.
 -- سجّلي "Time taken" اللي Hive بيطبعه بعد كل query، وشغّلي كل واحدة 3 مرات وخدي المتوسط.
 USE taxi;
 

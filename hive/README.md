@@ -79,10 +79,11 @@ hive -f hive/02_clean_external.hql      # اتأكدي إن مفيش NULLs
 hive -f hive/03_partitioned.hql         # SHOW PARTITIONS لازم يطلع 6 partitions
 # عدد الرحلات المتوقع (من Pig عند أسماء): 1=2,694,780  2=2,693,432  3=3,004,566
 #   4=2,955,701  5=3,157,680  6=2,971,495  والإجمالي 17,477,654
-hive -f hive/05_business_queries.hql    # الـ views بتتعمل من جديد على الداتا الكاملة
+hive -f hive/05_business_queries.hql    # بيعرّف الـ 10 أسئلة (views) بس، سريع
 hive -f hive/06_partition_benchmark.hql
 hive -f hive/07_export_results.hql
 bash hive/collect_results.sh            # النتايج في hive/results/*.csv
+cat hive/results/q1_top_pickup_zones.csv   # وهكذا لكل سؤال، للسكرين شوت
 ```
 
 الناتج 10 ملفات: q1_top_pickup_zones, q2_top_dropoff_zones, q3_trips_by_hour, q4_trips_by_day, q5_fare_by_time_of_day, q6_rush_hour, q7_airports, q8_monthly, q9_top_routes, q10_borough_weekend (كل واحد .csv بـ header).
@@ -92,7 +93,7 @@ bash hive/collect_results.sh            # النتايج في hive/results/*.csv
 
 1. `SHOW PARTITIONS trips_part;`
 2. `hdfs dfs -ls -R /user/hive/warehouse/taxi.db/trips_part` (الفولدرات year=/month=)
-3. نتيجة كل سؤال من 05 (أهمهم Q1, Q3, Q7, Q8)
+3. نتيجة كل سؤال (`cat hive/results/qN.csv`)، أهمهم Q1, Q3, Q7, Q8
 4. الـ Time taken للجدولين في 06 + ناتج EXPLAIN DEPENDENCY
 5. `DESCRIBE FORMATTED trips_part;`
 

@@ -2,6 +2,7 @@
 -- جدول مقسم بالسنة والشهر. كل partition = فولدر لوحده على HDFS:
 --   /user/hive/warehouse/taxi.db/trips_part/year=2024/month=1/
 -- فـ query على شهر واحد بتقرا الفولدر ده بس (partition pruning).
+-- ORC = تخزين عمودي ومضغوط: الـ query بتقرا الأعمدة اللي محتاجاها بس، فأسرع بكتير من CSV.
 USE taxi;
 
 DROP TABLE IF EXISTS trips_part;
@@ -26,7 +27,7 @@ CREATE TABLE trips_part (
 )
 PARTITIONED BY (year INT, month INT)
 ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
-STORED AS TEXTFILE;
+STORED AS ORC;
 
 -- Dynamic partitioning: Hive يعمل الـ partitions لوحده من قيم year وmonth
 SET hive.exec.dynamic.partition = true;
