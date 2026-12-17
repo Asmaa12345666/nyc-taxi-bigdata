@@ -1,0 +1,7 @@
+airport,direction,trips,avg_fare,avg_distance,avg_tip_pct
+JFK,From airport,822019,62.08,15.75,14.3
+JFK,To airport,152363,70.3,17.43,16.7
+LaGuardia,From airport,604167,42.5,9.51,21.4
+LaGuardia,To airport,183982,45.9,10.37,22.3
+Newark,From airport,403,80.62,3.25,19.2
+Newark,To airport,43988,93.73,17.81,17.0

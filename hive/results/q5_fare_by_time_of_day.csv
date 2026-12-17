@@ -1,0 +1,5 @@
+time_of_day,trips,avg_fare,avg_distance,avg_duration_min
+1_Night,1266300,18.78,3.72,13.2
+2_Morning,3802430,18.65,3.24,16.1
+3_Afternoon,5256656,19.89,3.34,18.3
+4_Evening,7152268,18.3,3.25,15.2
