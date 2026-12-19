@@ -1,0 +1,4 @@
+distance_bucket,trips,avg_tip_pct,median_tip_pct,avg_tip_usd,pct_no_tip
+1_short (<2 mi),8246687,27.57,28.6,2.67,3.98
+2_medium (2-7 mi),4573825,21.83,24.19,4.36,5.06
+3_long (7+ mi),1827103,20.21,23.12,10.89,10.64

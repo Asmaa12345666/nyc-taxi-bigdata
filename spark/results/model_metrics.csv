@@ -1,0 +1,4 @@
+model,rmse,mae,r2,train_seconds
+Baseline (mean),13.471,9.3059,-0.0001,0.0
+Linear Regression,7.0364,4.5559,0.7271,5.8
+Random Forest,6.3664,3.891,0.7766,29.6

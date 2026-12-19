@@ -1,0 +1,5 @@
+metric,value
+pearson_distance_tip_pct,-0.2375
+spearman_distance_tip_pct,-0.4128
+pearson_distance_tip_amount,0.7448
+card_trips_used,14647615.0
