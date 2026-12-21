@@ -1,0 +1,8 @@
+feature,importance
+trip_distance,0.7421
+pu_location_id,0.1405
+pickup_hour,0.0618
+do_location_id,0.0367
+day_of_week,0.0101
+is_weekend,0.0057
+is_rush_hour,0.003
